@@ -1,4 +1,3 @@
-# Installation Guide
 Requirements:  
 * Oracle Java 8 or newer  
 * Apache Maven  
