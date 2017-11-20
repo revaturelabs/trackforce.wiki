@@ -2,7 +2,7 @@ Requirements:
 * Oracle Java 8 or newer  
 * Apache Maven  
 * Oracle JDBC Driver  
-* Apache Tomcat Web Server  
+* Apache Tomcat 9
 
 Due to Oracle's policies, the JDBC drivers are not directly included in the global Maven repository. The JDBC drivers must be downloaded from Oracle's website and installed in the local maven repository manually for each developer and deployment location. This can be done with the following command, filling in the <> with the appropriate information:  
         `mvn install:install-file -Dfile=<path-to-jdbc-jar> -DgroupId=com.oracle.jdbc -DartifactId=<driver name> -Dversion=<driver-version> -Dpackaging=jar `
