@@ -1,1 +1,0 @@
-mvn install:install-file -Dfile=<directory to jar> -DgroupId=com.oracle -DartifactId=oracle -Dversion=12.2.0.1 -Dpackaging=jar
