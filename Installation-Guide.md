@@ -55,7 +55,7 @@ Once you run the TestNG test runner, you should connect to your hsqldb and execu
 
 This will set hsqldb to Oracle compatibility mode and rename the default PUBLIC schema to ADMIN before hibernate executes. The contents of the DB after execution can be found in TestLoaderDB.java. Alternatively, the import.sql only needs to run once. If it is more desirable to hide the logged exception, simply comment out the alter schema command
 
-Additional resources:<br>
+### Additional resources:
 sonarlint (eclipse plugin for static code analysis)<br>
 eclemma (code coverage plugin for eclipse)<br>
 pmd (static code analyzer plugin, monitors a variety of principles including Law of Demeter and Cyclomatic Complexity)
