@@ -40,14 +40,14 @@ These configurations correspond to the following environment variables for HSQLD
 These variable names can be modified using mock-tomcat-jdbc.properties. SA and no password are the default configuration parameters for HSQLDB.
 
 After that, run the runServer.bat file and runManager.bat or runManagerSwing.bat to see your database. Alternately, you can use the following java commands for Mac:
-`java -classpath lib/hsqldb.jar org.hsqldb.server.Server --databas0 file:hsqldb/testdb --dbname.0 testdb
-java -classpath lib/hsqldb.jar org.hsqldb.util.DatabaseManager --databas0 file:hsqldb/testdb --dbname.0 testdb
-java -classpath lib/hsqldb.jar org.hsqldb.util.DatabaseManagerSwing --databas0 file:hsqldb/testdb --dbname.0 testdb`
+<br>`java -classpath lib/hsqldb.jar org.hsqldb.server.Server --databas0 file:hsqldb/testdb --dbname.0 testdb`
+<br>`java -classpath lib/hsqldb.jar org.hsqldb.util.DatabaseManager --databas0 file:hsqldb/testdb --dbname.0 testdb`
+<br>`java -classpath lib/hsqldb.jar org.hsqldb.util.DatabaseManagerSwing --databas0 file:hsqldb/testdb --dbname.0 testdb`
 
 From here you can begin using your hsqldb to get familiar with it or you can run the application's test runner.
 Once you run the TestNG test runner, you should connect to your hsqldb and execute tests successfully. The script will throw a SchemaManagementException. This is expected behavior due to import.sql. To ensure the application runs in Trackforce's ADMIN schema, the following lines are executed:
-`SET DATABASE SQL SYNTAX ORA TRUE
-ALTER SCHEMA PUBLIC RENAME TO ADMIN`
+<br>`SET DATABASE SQL SYNTAX ORA TRUE`
+<br>`ALTER SCHEMA PUBLIC RENAME TO ADMIN`
 
 This will set hsqldb to Oracle compatibility mode and rename the default PUBLIC schema to ADMIN before hibernate executes. The contents of the DB after execution can be found in TestLoaderDB.java. Alternatively, the import.sql only needs to run once. If it is more desirable to hide the logged exception, simply comment out the alter schema command
 
