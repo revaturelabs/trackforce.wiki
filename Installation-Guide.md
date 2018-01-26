@@ -8,6 +8,7 @@ Requirements:
 * Angular 4 or higher
 * HSQLDB
 
+### 1. Install JDBC
 Due to Oracle's policies, the JDBC drivers are not directly included in the global Maven repository. The JDBC drivers must be downloaded from Oracle's website and installed in the local maven repository manually for each developer and deployment location. This can be done with the following command, filling in the <> with the appropriate information:  
         `mvn install:install-file -Dfile=<path-to-jdbc-jar> -DgroupId=com.oracle.jdbc -DartifactId=<driver name> -Dversion=<driver-version> -Dpackaging=jar `
 
@@ -28,14 +29,13 @@ Now that your project is built simply run `ng serve` or `npm start` to begin ser
 Hibernate requires the configuration file, "hibernate.cfg.xml" to open the database connection and map the entities to database tables. This file has now been included in your maven project resources folder. The application is ready to be run after all dependencies are gathered. Simply set your environment variables for TRACKFORCE_DB_URL, TRACKFORCE_DB_USERNAME, and HBM_PW_ENV for your databases' url, username, and password respectively. These variable names are configurable using tomcat-jdbc.properties file. The contents of the database can be found in DBLoaderUtil.java, and can be run separately using the class' own main method.
 
 For testing, the application uses an in-memory database rather than the Trackforce RDS for a number of reasons. Trackforce tests against HSQLDB for this. To use HSQLDB, download the database from sourceforge and unzip the archive to wherever you choose. Then configure a properties file in the hsqldb directory of the folder structure. A sample implementation is as follows:
-`server.database.0 = file:hsqldb/testdb
-server.dbname.0 = testdb`
+<br> `server.database.0 = file:hsqldb/testdb`
+<br> `server.dbname.0 = testdb`
 
 These configurations correspond to the following environment variables for HSQLDB:
-`TRACKFORCE_TEST_DB_URL = "jdbc:hsqldb:hsql://localhost/testdb"
- TRACKFORCE_TEST_DB_USER = "SA"
- TRACKFORCE_TEST_DB_PASS = " "
-`
+<br>`TRACKFORCE_TEST_DB_URL = "jdbc:hsqldb:hsql://localhost/testdb"`
+<br> `TRACKFORCE_TEST_DB_USER = "SA"`
+<br> `TRACKFORCE_TEST_DB_PASS = " "`
 
 These variable names can be modified using mock-tomcat-jdbc.properties. SA and no password are the default configuration parameters for HSQLDB.
 
