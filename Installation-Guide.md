@@ -6,7 +6,6 @@ Requirements:
 * Apache Tomcat 7 or higher
 * Node.js 
 * Angular 4 or higher
-* HSQLDB
 
 ### 1. Install JDBC
 Due to Oracle's policies, the JDBC drivers are not directly included in the global Maven repository. The JDBC drivers must be downloaded from Oracle's website and installed in the local maven repository manually for each developer and deployment location. This can be done with the following command, filling in the <> with the appropriate information:  
@@ -28,32 +27,26 @@ For Mac and Linux users: you may need higher permissions to run this operation. 
 
 Now that your project is built simply run `ng serve` or `npm start` to begin serving the Angular application on 4200.
 
-### Configure Hibernate
-Hibernate requires the configuration file, "hibernate.cfg.xml" to open the database connection and map the entities to database tables. This file has now been included in your maven project resources folder. The application is ready to be run after all dependencies are gathered. Simply set your environment variables for TRACKFORCE_DB_URL, TRACKFORCE_DB_USERNAME, and HBM_PW_ENV for your databases' url, username, and password respectively. These variable names are configurable using tomcat-jdbc.properties file. The contents of the database can be found in DBLoaderUtil.java, and can be run separately using the class' own main method.
+### Database Configuration
+We use two separate databases, a remote Tomcat database on an RDS, and an in-memory HSQL database. To configure these we use a mixture of the standard `hibernate.cfg.xml` in conjunction with a properties files. Both the Tomcat and HSQL databases are configured with the `hibernate.cfg.xml`, which contains the shared configuration properties as well as the mappings from java beans to database tables. In order to specify the different configuration between the two databases, we use separate a properties file for each database. In `main/resources`, the file `tomcat-jdbc.properties` contains the properties for the tomcat database, while in `test/resources` folder, the file `hsql-jdbc.properties` details the properties for the HSQL in memory database.
 
-### 5. Install and Configure HSQLDB
-For testing, the application uses an in-memory database rather than the Trackforce RDS for a number of reasons. Trackforce tests against HSQLDB for this. To use HSQLDB, download the database from sourceforge and unzip the archive to wherever you choose. Then configure a properties file in the hsqldb directory of the folder structure. A sample implementation is as follows:
-<br> `server.database.0 = file:hsqldb/testdb`
-<br> `server.dbname.0 = testdb`
+The properties files use a number of environment variables which hide sensitive data. The `tomcat-jdbc.properties` file references the environment variables `TRACKFORCE_DB_URL`, `TRACKFORCE_DB_USERNAME`, and `HBM_PW_ENV` for the tomcat database url, username, and password respectively.
 
-These configurations correspond to the following environment variables for HSQLDB:
-<br>`TRACKFORCE_TEST_DB_URL = "jdbc:hsqldb:hsql://localhost/testdb"`
+In `hsql-jdbc.properties` the follow environment variable are referenced and should be set to the following values
+<br>`TRACKFORCE_TEST_DB_URL = "jdbc:hsqldb:mem:mockdb"`
 <br> `TRACKFORCE_TEST_DB_USER = "SA"`
 <br> `TRACKFORCE_TEST_DB_PASS = " "`
 
-These variable names can be modified using mock-tomcat-jdbc.properties. SA and no password are the default configuration parameters for HSQLDB.
+These variable names can be modified using mock-tomcat-jdbc.properties. "SA" and no password are the default configuration parameters for HSQL. After setting these environment variables, no other configuration is needed for the HSQL in memory database.
 
-After that, run the runServer.bat file and runManager.bat or runManagerSwing.bat to see your database. Alternately, you can use the following java commands for Mac:
-<br>`java -classpath lib/hsqldb.jar org.hsqldb.server.Server --databas0 file:hsqldb/testdb --dbname.0 testdb`
-<br>`java -classpath lib/hsqldb.jar org.hsqldb.util.DatabaseManager --databas0 file:hsqldb/testdb --dbname.0 testdb`
-<br>`java -classpath lib/hsqldb.jar org.hsqldb.util.DatabaseManagerSwing --databas0 file:hsqldb/testdb --dbname.0 testdb`
+To see how these properties files and environment variables are used, you can take a look at the classes `HibernateUtil` on the main side as well as `DataSourceBuilder`.
+The `HibernateUtil` class serves as a factory for the Hibernate SessionFactory. To configure the session factory, we call the initSessionFactory method, passing in a `javax.sql.DataSource` instance, as well a `java.util.Properties`. The DataSource instances are created using the DataSourceBuilder's fromPropertiesFile method, which constructs a datasource using the supplied properties file, such as the `hsql-jdbc.properties` file. The properties file should contain the SQL dialect as well as the driver class for the database. In addition, these extra properties can also be used to override the settings in the `hibernate.cfg.xml`.
+After the session factory has been initialized (using `initSessionFactory`), it can be retrieved by calling the `getSessioFactory` method in HibernateUtil. If `initSessionFactory` is not called before `getSessionFactory`, then the session is configured to the tomcat database by default.
 
-From here you can begin using your hsqldb to get familiar with it or you can run the application's test runner.
-Once you run the TestNG test runner, you should connect to your hsqldb and execute tests successfully. The script will throw a SchemaManagementException. This is expected behavior due to import.sql. To ensure the application runs in Trackforce's ADMIN schema, the following lines are executed:
-<br>`SET DATABASE SQL SYNTAX ORA TRUE`
-<br>`ALTER SCHEMA PUBLIC RENAME TO ADMIN`
+On the `test` side, the `HibernateUtil` class is replaced with `TestHibernateUtil`. This class contains one public method getSessionFactory which initializes (if needed) and returns the session factory for the HSQL database. It also creates the ADMIN schema in the in memory database before Hibernate initializes, so that Hibernate can actually create the tables in the right schema.
 
-This will set hsqldb to Oracle compatibility mode and rename the default PUBLIC schema to ADMIN before hibernate executes. The contents of the DB after execution can be found in TestLoaderDB.java. Alternatively, the import.sql only needs to run once. If it is more desirable to hide the logged exception, simply comment out the alter schema command
+For easy population of the tomcat database, the main method of the `DBLoaderUtil` can be run. On the `test` side there is also the `TestDBLoaderUtil` class which is a scaled down version of `DBLoaderUtil` used in conjunction with the HSQL database for testing purposes.
+
 
 ### Additional resources:
 sonarlint (eclipse plugin for static code analysis)<br>
