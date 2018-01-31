@@ -27,6 +27,10 @@ For Mac and Linux users: you may need higher permissions to run this operation. 
 
 Now that your project is built simply run `ng serve` or `npm start` to begin serving the Angular application on 4200.
 
+For running headless browser tests locally install the launcher then run the tests
+<br>`npm install --save-dev karma-phantomjs-launcher `
+<br>` ng test --single-run --browsers PhantomJS `  
+
 ### Database Configuration
 We use two separate databases, a remote Tomcat database on an RDS, and an in-memory HSQL database. To configure these we use a mixture of the standard `hibernate.cfg.xml` in conjunction with a properties files. Both the Tomcat and HSQL databases are configured with the `hibernate.cfg.xml`, which contains the shared configuration properties as well as the mappings from java beans to database tables. In order to specify the different configuration between the two databases, we use separate a properties file for each database. In `main/resources`, the file `tomcat-jdbc.properties` contains the properties for the tomcat database, while in `test/resources` folder, the file `hsql-jdbc.properties` details the properties for the HSQL in memory database.
 
