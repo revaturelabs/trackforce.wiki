@@ -32,7 +32,7 @@ We use two separate databases, a remote Tomcat database on an RDS, and an in-mem
 
 The properties files use a number of environment variables which hide sensitive data. The `tomcat-jdbc.properties` file references the environment variables `TRACKFORCE_DB_URL`, `TRACKFORCE_DB_USERNAME`, and `HBM_PW_ENV` for the tomcat database url, username, and password respectively.
 
-In `hsql-jdbc.properties` the follow environment variable are referenced and should be set to the following values
+In `hsql-jdbc.properties` the following environment variables are referenced and should be set to the following values
 <br>`TRACKFORCE_TEST_DB_URL = "jdbc:hsqldb:mem:mockdb"`
 <br> `TRACKFORCE_TEST_DB_USER = "SA"`
 <br> `TRACKFORCE_TEST_DB_PASS = " "`
