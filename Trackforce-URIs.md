@@ -63,7 +63,7 @@ _GET_
 
 _GET_
 * PathParam: N/A
-* QueryParams: N/A
+* QueryParams: Long startDate, Long endDate
 * Returns: Set<BatchInfo>
 * Accessible By: Admin, VP, Manager
 * Description: Get a set of all Batches
