@@ -113,3 +113,14 @@ _GET_
 * Returns: Set<CurriculaInfo>
 * Accessible By: Admin, VP, Manager
 * Description: Get a set of all Curricula
+
+# /Trackforce/technologies
+
+**Class: TechResource**
+
+_GET_
+* PathParam: N/A
+* QueryParams: N/A
+* Returns: Set<TechInfo>
+* Accessible By: Admin, VP, Manager
+* Description: Get a set of all Technologies
