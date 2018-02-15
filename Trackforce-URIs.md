@@ -102,6 +102,22 @@ _GET_
 * Returns: AssoicateInfo
 * Accessible By: Admin, VP, Manager
 * Description: Get the Associate with the specified ID
+
+### /mapped/{statusId}
+_GET_
+* PathParam: int statusId
+* QueryParams: N/A
+* Returns: Collection<ClientMappedJSON>
+* Accessible By: Admin, VP, Manager
+* Description: Get statistics on mapped associates
+
+### /umapped/{statusId}
+_GET_
+* PathParam: int statusId
+* QueryParams: N/A
+* Returns: Collection<CurriculumJSON>
+* Accessible By: Admin, VP, Manager
+* Description: Get statistic on Unmapped associates
  
 # /Trackforce/skillset
 
