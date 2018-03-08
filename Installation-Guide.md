@@ -32,27 +32,13 @@ For running headless browser tests locally install the launcher then run the tes
 <br>` ng test --single-run --browsers PhantomJS `  
 
 ### Database Configuration
-We use two separate databases, a remote Tomcat database on an RDS, and an in-memory HSQL database. To configure these we use a mixture of the standard `hibernate.cfg.xml` in conjunction with a properties files. Both the Tomcat and HSQL databases are configured with the `hibernate.cfg.xml`, which contains the shared configuration properties as well as the mappings from java beans to database tables. In order to specify the different configuration between the two databases, we use separate a properties file for each database. In `main/resources`, the file `tomcat-jdbc.properties` contains the properties for the tomcat database, while in `test/resources` folder, the file `hsql-jdbc.properties` details the properties for the HSQL in memory database.
+We use a remote Tomcat database on an RDS. To configure these we use a mixture of the standard `hibernate.cfg.xml` in conjunction with a properties files. Both the Tomcat and HSQL databases are configured with the `hibernate.cfg.xml`, which contains the shared configuration properties as well as the mappings from java beans to database tables. In `main/resources`, the file `tomcat-jdbc.properties` contains the properties for the tomcat database.
 
 The properties files use a number of environment variables which hide sensitive data. The `tomcat-jdbc.properties` file references the environment variables `TRACKFORCE_DB_URL`, `TRACKFORCE_DB_USERNAME`, and `HBM_PW_ENV` for the tomcat database url, username, and password respectively.
-
-In `hsql-jdbc.properties` the following environment variables are referenced and should be set to the following values
-<br>`TRACKFORCE_TEST_DB_URL = "jdbc:hsqldb:mem:mockdb"`
-<br> `TRACKFORCE_TEST_DB_USER = "SA"`
-<br> `TRACKFORCE_TEST_DB_PASS = " "`
-
-These variable names can be modified using mock-tomcat-jdbc.properties. "SA" and no password are the default configuration parameters for HSQL. After setting these environment variables, no other configuration is needed for the HSQL in memory database.
 
 To see how these properties files and environment variables are used, you can take a look at the classes `HibernateUtil` on the main side as well as `DataSourceBuilder`.
 The `HibernateUtil` class serves as a factory for the Hibernate SessionFactory. To configure the session factory, we call the `initSessionFactory` method, passing in a `javax.sql.DataSource` instance, as well a `java.util.Properties`. Note the the `initSessionFactory` method should only be called once. The DataSource instances are created using the DataSourceBuilder's fromPropertiesFile method, which constructs a datasource using the supplied properties file, such as `hsql-jdbc.properties` or `tomcat-jdbc.properties`. The second parameter is a `java.util.Properties` instance which should contains at minimum the SQL dialect as well as the driver class for the database being configured. In addition, these extra properties can also be used to override the settings in the `hibernate.cfg.xml`.
 After the session factory has been configure (using `initSessionFactory`), it can be retrieved by calling the `getSessioFactory` method in HibernateUtil. If `initSessionFactory` has not been called before the first call to `getSessionFactory`, then the session factory is configured to the tomcat database by default.
 
-On the `test` side, the `HibernateUtil` class is replaced with `TestHibernateUtil`. This class contains one public method getSessionFactory which initializes (if needed) and returns the session factory for the HSQL database). It also creates the ADMIN schema in the in memory database before Hibernate initializes, so that Hibernate can actually create the tables in the right schema.
 
 For easy population of the tomcat database, the main method of the `DBLoaderUtil` can be run. On the `test` side there is also the `TestDBLoaderUtil` class which is a scaled down version of `DBLoaderUtil` used in conjunction with the HSQL database for testing purposes.
-
-
-### Additional resources:
-sonarlint (eclipse plugin for static code analysis)<br>
-eclemma (code coverage plugin for eclipse)<br>
-pmd (static code analyzer plugin, monitors a variety of principles including Law of Demeter and Cyclomatic Complexity)
