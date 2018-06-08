@@ -1,4 +1,4 @@
-# The application should be production-ready
+## The application should be production-ready
   - no bugs
   - every feature functioning properly
   - application should be properly tested. Expect lots of questions on
