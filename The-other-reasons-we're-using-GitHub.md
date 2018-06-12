@@ -3,7 +3,7 @@
 - Issues are a way to organize things to do in GitHub. When you create an issue it gets put on "To Do" on the Project Board.
 - Issues are comprised of a few parts
     - **Title**: A very short description of what the issue is addressing. 
-    - **Description**: A longer description of what the issue is addressing. If the issue is helping solve part of a particular sub-requirement start off with `Contributes to #<number>` If there's specific code involved (or a stack trace), that should be here.
+    - **Description**: A longer description of what the issue is addressing. If there's specific code involved (or a stack trace), that should be here.
     - **Assignees**: Who is in charge of working on this requirement, (maximum 10). If you're planning on working on resolving a particular issue, put yourself here. Your team leader may also assign you to an issue, keep an eye on your email!
     - **Milestone**: Which of the big requirements the issue falls under. [More on milestones](#milestones)
     - **Tags**: An additional system for categorizing issues. Each issue should have a tag related to a particular team (if applicable) as well as an additional tag related to what "type" of issue it is (outlined directly below).
@@ -11,7 +11,6 @@
 We're going to be creating issues for a number of reasons. 
 1. **Bugs**: Issues will be created by the testing team for any bugs that they find. These issues should then be assigned to someone on the relevant team and fixed. These will be tagged with the **bug** tag. More details for this can be found [below](#bug-workflow)
 2. **Requirements**: These issues will typically not be assigned to anyone, and will be moved through the project board by the team leaders as we accomplish them. When a requirement is narrow enough to be accomplished as a single task by a single developer, they may be assigned to a particular developer, ask your team leader. These will be tagged with the **requirement** tag.
-> This tag is being used for all of the "sub-requirements". The idea that "Production-ready" is a milestone, "No Bugs" is an issue w/ the requirement tag.
 3. **Features**: These use the **enhancement** tag. Issues will be created whenever someone either 
     1) decides to work on a new feature (more than just fixing bugs).
     2) wants someone to implement a new feature. (also uses the **help wanted** tag, and it wouldn't hurt to talk to the relevant team as well)
