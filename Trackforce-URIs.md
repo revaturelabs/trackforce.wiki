@@ -3,42 +3,39 @@
 # /Trackforce/users
 
 **Class: UserResource**
+* @Path("/users")
 
-_GET_
-* PathParam: N/A
-* QueryParams: int roleId
-* Returns: List<UserJSON>
-* Accessible By: Admin
-* Description: Get all Users
-
-_POST_
-* PathParam: N/A
-* QueryParams: N/A
-* Body: N/A
-* Returns: 201 for success || 500 for fail
-* Accessible By: Admin
-* Description: Create a new user
-
-### /login
+### createUser
 POST
-* PathParam: N/A
-* QueryParams: N/A
-* Body: LoginJSON login
-* Returns: UserJSON
+* Path: /newUser
+* Body: TfUser newUser
+* Returns: Success or Fail
+* Accessible By: All 
+* Description: Creation of a new user by an admin 
+
+### createNewAssociate
+POST
+* Path: /newAssociate
+* Body: TfAssociate newAssociate
+* Returns: Success or Fail
 * Accessible By: All
-* Description: Checks the given credentals and returns the appropriate user if they are good
+* Description: Creates a new associate (not approved, so cannot login) 
 
-### /{username}
+### createTrainer
+POST
+* Path: /newUser
+* Body: TfTrainer newTrainer
+* Returns: Success or Fail
+* Accessible By: All
+* Description: Creates a new trainer
 
-_GET_
-* PathParam: int userId
-* QueryParams: N/A
-* Returns: UserJSON
-* Accessible By: Admin
-* Description: Get the user with the specified ID
-
-
-# /Trackforce/clients
+### submitCredentials
+POST
+* Path: /login
+* Body: TfUser loginUser
+* Returns: TfUser user (found on database); Success or Fail
+* Accessible By: All
+* Description: Checks the provided username and password on the database, returns the user object if verified 
 
 **Class: ClientResource**
 
