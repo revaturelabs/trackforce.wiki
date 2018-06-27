@@ -1,6 +1,6 @@
-# /Trackforce/associates
+# AssociateResource
 
-### AssociateResource
+### /Trackforce/associates
 
 
 **getAllAssociates** 
@@ -78,9 +78,9 @@ _PUT_
 
 
 
-# /Trackforce/batches
+# BatchResource
 
-### BatchResource
+### /Trackforce/batches 
 
 
 **getAllBatches** 
@@ -106,9 +106,9 @@ _GET_
 
 
 
-# /Trackforce/clients
+# ClientResource
 
-### ClientResource
+### /Trackforce/clients
 
 
 **getAllClients** 
@@ -122,9 +122,9 @@ _GET_
 
 
 
-# /Trackforce/skillset
+# CurriculumResource 
 
-### CurriculumResource 
+### /Trackforce/skillset
 
 
 **getAllCurriculums** 
@@ -149,9 +149,9 @@ _GET_
 
 
 
-# /Trackforce/interviews
+# InterviewResource
 
-### InterviewResource
+### /Trackforce/interviews
 
 
 **getAllInterviews** 
@@ -199,9 +199,9 @@ _PUT_
 
 
 
-# /Trackforce/trainers
+# TrainerResource 
 
-### TrainerResource 
+### /Trackforce/trainers
 
 
 **getBatchFromTrainer** 
@@ -218,9 +218,9 @@ _POST_
 
 
 
-# /Trackforce/users
+# UserResource
 
-### UserResource
+### /Trackforce/users
 
 
 **createUser**
