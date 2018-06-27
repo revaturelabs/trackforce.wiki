@@ -21,7 +21,7 @@ Please note: the EC2 can only handle up to 50 connections at any one time, so ad
 Too many DB connections will result in "-1" error codes in your server applications.
 To solve this, have a pipeline person follow these instructions:
 
-Login to the medium EC2. Run “ps aux” to look through processes. Find the application process with a command like “/usr/java/jdk1.8.0_161/bin/java -Djava.util.logging.config.file=/home/ec2-user/tomcat/ap”
+> Login to the medium EC2. Run “ps aux” to look through processes. Find the application process with a command like “/usr/java/jdk1.8.0_161/bin/java -Djava.util.logging.config.file=/home/ec2-user/tomcat/ap”
 “sudo kill “ its process id. You’ll then need to navigate to tomcat, sudo rm -r  the deployed application folder, and then trigger another Jenkins build.
 
 
