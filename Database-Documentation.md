@@ -1,28 +1,6 @@
 ### Final ERD
 
-![](https://github.com/revaturelabs/trackforce/blob/master/images/Database/FinalERD.png)
-
-Sequences are avoided because of requirements specifying a need to ‘refresh’ the tables from application buttons. Using sequences resulted in conflicting primary / foreign keys since continual delete / repopulate would result in miss matching relationships between table ID’s. Although it was not implemented, to use dynamic data (sales force) that utilizes sequences, drop and recreate sequences on each script call, and ensure data is always provided in the same order.
-
-
-***
-
-* Drop order for smooth operation
-
-***
-
-**Refer to DropOrder.sql**
-
-***
-
-* placement and interview tables are not referenced in any other table, these start the chain
-* associate becomes free after interview and placement, and thus it should be next
-* after batch is dropped next, all other look-up tables become un referenced
-* role and user are for login, and thus should be left alone
-
-
-***  
-
+![](link)
 
 
 ---
@@ -30,48 +8,104 @@ Sequences are avoided because of requirements specifying a need to ‘refresh’
 **Refer To TrackForceStructure.sql**
 ***
 **Batch table:** 
+* Batch Id
+    * Primary Key
+* Batch End Date
+* Batch Name 
+    * ‘YYMM MMMDD curriculum’ format
+* Batch Start Date 
+* Batch Location Id
+    * References the Batch Location
+* Curriculum Id
+    * References the Curriculum 
 ***
-* contains primary key ID
-* batch name provided in a ‘YYMM MMMDD curriculum’ format 
-* Start / End date Time stamps
-* Foreign keys:
-* curriculum of batch
-* location of batch training
-* Batch location Table:
-* Primary key ID
-* Name related the location in which a batch is being trained
+**Batch Location**
+* Batch Location Id
+    * Primary Key 
+* Location Name
+    * Describes where the batch is located
+
+##  
+* 1	Revature LLC
+* 2	UMUC
+* 3	USF
+* 4	SkySong
+* 5	Tech Incubator 
+* 6	CUNY 
+
 ***
 **Associate Table:**
-* contains primary key ID
-* Associate name split into first and last name
-* Foreign keys:
-* client / end client ID for respective mapping
-* marketing status look up able, indicating current state of associate 
-* batch indicating which batch the associate belongs to
+* Associated Id
+    * Primary Key
+* First name 
+* Last name 
+* Batch Id
+    * References the associated Batch
+* Client Id
+    * References the associated Client
+* End Client Id
+    * References another associated End Client
+* Marketing Status Id
+    * References the Marketing table, and describes the status (Mapped: Training, Mapped: selected, Unmapped: open, etc)
+* Client Start Date 
+* User Id
+    * References the User object, which contains username and password
+* Staging Feedback
+    * Input by staging manager for how an associate performed while in staging
+
+
+
 ***
 **Placement Table:**
-* contains primary key ID
-* Start and End timestamps associate with anticipated project duration / time at end client location
-* Foreign keys:
-* Id of client associate with revature account
-* Id of end client in which project is being done for 
-* Associate ID indicating specific associate for the placement
+* Placement Id
+    * Primary Key
+* Placement End Date
+    * Null if not confirmed
+* Placement Start Date
+* Associate Id
+    * References the Associate
+* Client Id
+    * References the Client
+* End Client Id
+    * References the End Client
 
 ***
 **Interview Table:**
+* Interview Id
+    * Primary Key
+* Interview Date
+* Associate Id 
+    * References the Associate 
+* Client Id
+    * References the Client
+* End Client Id
+    * References the End Client
+* Interview Type Id 
+    * References the Interview Type
+* Date Associate Issued 
+    * Date the interview was given to an Associate 
+* Date Sales Issued 
+* Flag Reason 
+* Job Description 
+* Is Client Feedback Visible 
+    * Yes/No (1/0) 
+* Is Interview Flagged
+* Associate Feedback
+    * Feedback given by the associate on how the interview went
+* Client Feedback
+    * Feedback given by the client on how the interview went 
+* Question Given
+    * Were questions provided to the associate (?)
+* Was 24 hour notice given 
+    * Yes/No (1/0) 
 
-* contains primary key ID
-* Timestamp for official time of interview
-* Feedback column for interview comments and feedback
-* Foreign keys:
-* Id of client associate with revature account
-* Id of end client in which project is being done for 
-* Interview type id indicating whether the inverview is phone, skype, in house, ect..
-* Associate ID indicating specific associate for the interview
 ***
 **Marketing Status Table:**
-* Primary key ID
-* Name related to associate status
+* Marketing Status Id
+    * Primary Key
+    * Referenced by Associate
+* Status Name: 
+
 ##
 * MAPPED: TRAINING indicates all associated from the moment they start training
 * MAPPED: RESERVED indicates all associates that have been promoted and are in staging, before interviews
@@ -88,63 +122,68 @@ Sequences are avoided because of requirements specifying a need to ‘refresh’
 * TERMINATED: associate is no longer with the company for whatever reason
 ***
 **Client Table:**
+* Client Id
+    * Primary Key
+    * Referenced by Associate , Interview
+* Client Name 
 
-* Primary key ID
-* Name related to client of revature in which an account with revature is held
+
 ***
 **End Client Table:**
-* Primary key ID
-* Name related to end client of an account holder, typically represents the client location an associate is being sent to. * Can be the same as account holder.
-* Interview Type Table:
-* Primary key ID
-* Name related to the circumstance of interview, being phone, skype, inhouse, ect..
+* Client Id
+    * Primary Key
+* Client Name
+    * Name related to end client of an account holder, typically represents the client location an associate is being sent to. 
+    * Can be the same as account holder.
+
+***
+**Interview Type Table:**
+* Interview Type Id
+    * Primary Key
+* Interview Type Name
+    * Name related to the circumstance of interview, being phone, skype, inhouse, ect..
 ***
 **Curriculum Table:**
-* Primary key ID
-* Name referring to specification of a batch
+* Curriculum Id
+    * Primary Key
+* Curriculum Name: 
+    * Name referring to specification of a batch
+## 
+* 1	JTA 
+* 2 	Java 
+* 3	.Net
+* 4	PEGA
+* 5	DynamicCRM
+* 6	Salesforce
+* 7	Microservices
+* 8	SEED
+* 9	Oracle Fusion 
 ***
 **User Table:**
-* user ID primary key
-* user name for login
-* hashed password for login
-* role number indicating permissions within website
+* User Id
+    * Primary Key
+* Username
+    * For login
+* Hashed Password 
+    * For login
+    * Note: if the password is not hashed, the user will never be allowed to login (due to business logic) 
+* Role Id
+    * References the Role Type 
+    * Describes what kind of user is logging in (admin, associate, etc)
+* Is Approved
+    * Yes/No (1/0)
+    * Describes if the user will be able to login 
 ***
 **Role Table:**
-* user role ID primary key
-* user role name for permissions within the website
-***
-**CONSTRAINTS**
+* Role Id 
+    * Primary Key 
+* Role Name
+    * Describes the role of the user 
+## 
+* 1 	Admin
+* 2	Trainer
+* 3 	Sale-Delivery
+* 4 	Staging
+* 5 	Associate
 
-* Series of alter table statements providing foreign key relationships between tables
-***
---
-### Stored Procedures
-
-**Refer To Procedures.sql**
-***
-**PROCEDURE GET_ALLCLIENTS_STATUS_COUNT**
-* Procedure to return status counts for all existing clients
-***
-**GET_CLIENT_STATUS_COUNT** 
-* procedure selecting status counts for specific clients
-***
-**batch_by_date_range_PROC** 
-* Procedure to take in date strings s MM-YYYY-DD and return batch info that exist or have existed in that
-* time range in a cursor
-***
-**batch_by_name** 
-* procedure to return batch info based off of specific name
-***
-**truncateAllDevTeam**
-* procedure to delete all info from tables under dev role, to be accessed via button in application
-***
-**truncateAll**
-* procedure for admin purpose testing to delete all info in tables
-***
-**populateAllTables_PROC**
-* procedure to run population script via button press in app; contains all dummy data insertions.
-**Refer to MadeUpData.sql**
-***
-**populateAllTablesSF_PROC**
-* Procedure to run population script via button click in app, contains static data from sales force provided in excel * spread sheet: **Refer to combination.excel**, **LookupData.excel**, and **StaticSalesForceData.sql** 
 
