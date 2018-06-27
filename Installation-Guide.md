@@ -38,5 +38,4 @@ For running headless browser tests locally install the launcher then run the tes
 <br>` ng test --single-run --browsers PhantomJS `  
 
 ### Database Configuration
-To configure hibernate, we used the standard 'hibernate.cfg.xml', with the sensitive information obscured by directly accessing system variables. The 'hibernate.properties' is for configuring C3P0.
-
+To configure hibernate, we used the standard 'hibernate.cfg.xml', with the sensitive information obscured by directly accessing system variables. The 'hibernate.properties' is for configuring C3P0, our connection pool management dependency.
