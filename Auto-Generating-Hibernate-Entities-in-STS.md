@@ -1,3 +1,5 @@
+## DEPRECIATED AS OF v06.18.06.27
+
 ## Step by Step Guide
 
 1. Download the Hibernate plug-in by going to **Help** > **Eclipse Marketplace**
