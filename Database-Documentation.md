@@ -1,12 +1,9 @@
 ### Final ERD
 
-![](link)
+![](link to ERD image)
 
 
 ---
-### **Tables**
-**Refer To TrackForceStructure.sql**
-***
 **Batch table:** 
 * Batch Id
     * Primary Key
