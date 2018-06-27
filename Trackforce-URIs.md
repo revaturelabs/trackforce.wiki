@@ -3,7 +3,7 @@
 ### AssociateResource
 
 
-** getAllAssociates ** 
+**getAllAssociates** 
 
 _GET_
 * Path: /allAssociates
@@ -13,7 +13,7 @@ _GET_
 * Description: Get a list of all associates
 
 
-** getAssociateByUserId ** 
+**getAssociateByUserId** 
 
 _GET_
 * Path: /{id}
@@ -24,7 +24,7 @@ _GET_
 * Description: Gets the associate assocaited with a user 
 
 
-** updateAssociate ** 
+**updateAssociate** 
 
 _PUT_
 * Path: /{associateId}
@@ -35,7 +35,7 @@ _PUT_
 * Description: Update an associate
 
 
-** updateAssociates ** 
+**updateAssociates** 
 
 _PUT_
 * Path: 
@@ -47,7 +47,7 @@ _PUT_
 * Description: Updates many associates
 
 
-** getMappedInfo ** 
+**getMappedInfo** 
 
 _GET_
 * Path: mapped/{statusId}
@@ -57,7 +57,7 @@ _GET_
 * Description: 
 
 
-** getUndeployed ** 
+**getUndeployed** 
 
 _GET_
 * Path: undeployed/{mappedOrUnmapped}
@@ -67,7 +67,7 @@ _GET_
 * Description: 
 
 
-** approveAssociate ** 
+**approveAssociate** 
 
 _PUT_
 * Path: {assocId}/approve
@@ -83,7 +83,7 @@ _PUT_
 ### BatchResource
 
 
-** getAllBatches ** 
+**getAllBatches** 
 
 _GET_
 * Path:
@@ -94,7 +94,7 @@ _GET_
 * Description: Get a set of all Batches
 
 
-** getBatchAssociates** 
+**getBatchAssociates** 
 
 _GET_
 * Path: {id}/associates
@@ -111,7 +111,7 @@ _GET_
 ### ClientResource
 
 
-** getAllClients ** 
+**getAllClients** 
 
 _GET_
 * Path: 
@@ -127,7 +127,7 @@ _GET_
 ### CurriculumResource 
 
 
-** getAllCurriculums** 
+**getAllCurriculums** 
 
 _GET_
 * Path:
@@ -137,7 +137,7 @@ _GET_
 * Description: Get a list of all Curriculum
 
 
-** getUnmappedInfo ** 
+**getUnmappedInfo** 
 
 _GET_ 
 * Path: /unmapped/{statusId}
@@ -154,7 +154,7 @@ _GET_
 ### InterviewResource
 
 
-** getAllInterviews ** 
+**getAllInterviews** 
 
 _GET_ 
 * Path: 
@@ -165,7 +165,7 @@ _GET_
 * Description: Get a list of all interviews
 
 
-** createInterview ** 
+**createInterview** 
 
 _POST_ 
 * Path: /{associateid}
@@ -176,7 +176,7 @@ _POST_
 * Description: Creates an interview
 
 
-** getAllInterviews ** 
+**getAllInterviews** 
 
 _GET_ 
 * Path: /{associateid}
@@ -187,7 +187,7 @@ _GET_
 * Description: Get a list of all interviews associated to an associate
 
 
-** updateInterview ** 
+**updateInterview** 
 
 _PUT_ 
 * Path: /{interviewid}
@@ -204,7 +204,7 @@ _PUT_
 ### TrainerResource 
 
 
-** getBatchFromTrainer ** 
+**getBatchFromTrainer** 
 
 _POST_ 
 * Path: 
