@@ -2,42 +2,48 @@
 
 # /Trackforce/users
 
-**Class: UserResource**
-* @Path("/users")
+### Class: UserResource
 
-### createUser
-POST
+**createUser**
+
+_POST_
 * Path: /newUser
 * Body: TfUser newUser
 * Returns: Success or Fail
 * Accessible By: All 
 * Description: Creation of a new user by an admin 
 
-### createNewAssociate
-POST
+**createNewAssociate**
+
+_POST_
 * Path: /newAssociate
 * Body: TfAssociate newAssociate
 * Returns: Success or Fail
 * Accessible By: All
 * Description: Creates a new associate (not approved, so cannot login) 
 
-### createTrainer
-POST
+**createTrainer**
+
+_POST_
 * Path: /newUser
 * Body: TfTrainer newTrainer
 * Returns: Success or Fail
 * Accessible By: All
 * Description: Creates a new trainer
 
-### submitCredentials
-POST
+**submitCredentials**
+
+_POST_
 * Path: /login
 * Body: TfUser loginUser
 * Returns: TfUser user (found on database); Success or Fail
 * Accessible By: All
 * Description: Checks the provided username and password on the database, returns the user object if verified 
 
-**Class: ClientResource**
+
+# /Trackforce/users
+
+### Class: ClientResource
 
 _GET_
 * PathParam: N/A
