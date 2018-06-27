@@ -6,15 +6,14 @@ TrackForce is a system that allows Revature management to track the lifecycle of
 ## Installation Guide  
 [Installation Guide](https://github.com/revaturelabs/trackforce/wiki/Installation-Guide)
 
-## Database / OAuth
+## Database
 [Database Documentation](https://github.com/revaturelabs/trackforce/wiki/Database-Documentation)
 
-[OAUTH Documentation](https://github.com/revaturelabs/trackforce/wiki/OAUTH-Documentation)
 
-## Back-end API
+
+## Old Version documentation
 [SwaggerUI Documentation](http://swaggerp3.s3-website-us-east-1.amazonaws.com/#/)
-
-## Generating Code
+[OAUTH Documentation](https://github.com/revaturelabs/trackforce/wiki/OAUTH-Documentation)
 [Auto-Generating Hibernate Entities in STS](https://github.com/revaturelabs/trackforce/wiki/Auto-Generating-Hibernate-Entities-in-STS)
 
 
