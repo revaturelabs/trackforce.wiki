@@ -18,4 +18,6 @@ TrackForce is a system that allows Revature management to track the lifecycle of
 
 [Auto-Generating Hibernate Entities in STS](https://github.com/revaturelabs/trackforce/wiki/Auto-Generating-Hibernate-Entities-in-STS)
 
+## Release Notes
+[1807-Iteration](https://github.com/revaturelabs/trackforce/wiki/1807---Release-Notes)
 
