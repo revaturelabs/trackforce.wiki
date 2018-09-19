@@ -1,6 +1,3 @@
-# 1804 TrackForce Release Notes
-
-
 <!-- TOC -->
 
 - [1804 TrackForce Release Notes](#1804-trackforce-release-notes)
