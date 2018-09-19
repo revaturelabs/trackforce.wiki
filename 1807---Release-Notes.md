@@ -55,6 +55,15 @@ There are three tasks that are recommended to work on.
 ## Backend
 A detailed document containing unresolved backend issues can be found [here.](https://drive.google.com/file/d/1Aft8w9ZlktWV0UkYU_mWQKHRRlZXjVDA/view?usp=sharing)
 
+#### JSON Web Tokens
+The previous iteration began to implement JWT and we continued where they left off. Not all resources are finished; one in particular has not been updated and should be redesigned. Refer to the unresolved backend issues document for details.
+
+#### L2 Caching
+Hibernate L2 caching has been implemented using ehcache. When creating new get/load statements in Hibernate, existing code should be referenced to ensure that results will be cached if appropriate.
+
+#### Jmeter
+Our iteration focused heavily on performance, and Jmeter was used to benchmark server-side performance improvements. Future iterations can [follow this guide](https://docs.google.com/document/d/1NV5CAAtLnmCC0FojQAIMUxWHOyNPhkSPMLpdqxq3vQ8/edit?usp=sharing) to include Jmeter in their testing.
+
 ## Testing
 
 ####Overview
