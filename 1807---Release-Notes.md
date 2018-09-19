@@ -81,6 +81,18 @@ Both frontend and backend were heavily refactored to use more appropriate means 
 #### Performance Enhancements
 The old runtime for all of the tests exceeded 3 hours, mostly due to the Cucumber tests running very slowly. The Cucumber tests were inherently broken as they got stuck in near endless loops of calling the same tests over and over so we decided to completely rewrite them. 
 
+Also the majority of the TestNG regression tests were using thread.sleep() to wait for components to load which slowed down the whole testing process as almost each test had this line somewhere, so we removed them and are now using 
+wait.until() to wait for components to load instead of a static amount of wait time.
+
+Total runtime for tests should be around 10-20 minutes now.
+
+#### Recommended Future Work
+* Java backend resources tests needs improvement. Some of them don't pass at all simply due to expecting the wrong output or using correct resource paths.
+* Jasmine frontend tests were not touched. A lot seemed to be throwing errors but are never addressed and so the tests pass anyways.
+* Improve coverage from these values
+- frontend - 54% line coverage
+- backend - 63% line coverage
+
 ## Pipeline
 A few broken parts of the pipeline were repaired (details below). In our work with the pipeline the documentation provided by 1804 was the most accurate and useful.
 
