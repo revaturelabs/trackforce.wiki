@@ -56,6 +56,21 @@ There are three tasks that are recommended to work on.
 
 ## Testing
 
+####Overview
+Both frontend and backend were heavily refactored to use more appropriate means of validation. For example, many backend unit tests were incorrectly attempting to test database connections without actually making one. On the other side, the frontend tests were using a lot of asserts on truthy values in Javascript, which doesn't check type equality and as a result was passing many tests not caring about the actual data being tested. Additionally there was a large amount of extra tests added and performance boost to the runtime of the tests.
+
+####Backend Tests Refactoring
+* Deprecated/Removed Mockito unit tests on database connections as Mockito only mocks the database calls and assumes it will work. Instead testing the database calls against test data located in a properties file. Data should be updated as the SQL scripts are changed, specifically the tests assume the Trackforce_DB_full.sql file has been run and that is the current state of the database. This file is located in TrackForce/src/main/resources.
+* Added about ~150 more unit tests for the Entity and Dao classes
+* Completely refactored Cucumber tests
+
+####Frontend Tests Refactoring
+* Refactored Protractor tests to remove truthy tests
+* Added about 40-50 more protractor tests
+
+####Performance Enhancements
+The old runtime for all of the tests exceeded 3 hours, mostly due to the Cucumber tests running very slowly. The Cucumber tests were inherently broken as they got stuck in near endless loops of calling the same tests over and over so we decided to completely rewrite them. 
+
 ## Pipeline
 A few broken parts of the pipeline were repaired (details below). In our work with the pipeline the documentation provided by 1804 was the most accurate and useful.
 
