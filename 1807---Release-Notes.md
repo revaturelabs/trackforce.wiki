@@ -1,19 +1,15 @@
-<!-- TOC -->
-
 - [1804 TrackForce Release Notes](#1804-trackforce-release-notes)
-    - [Overview](#overview)
-    - [Frontend](#frontend)
+    - [OVERVIEW](#overview)
+    - [FRONTEND](#frontend)
             - [Overview](#overview-1)
             - [UI Rework](#ui-rework)
             - [Performance Enhancements](#performance-enhancements)
             - [Recommended Future Work](#recommended-future-work)
-    - [Backend](#backend)
-    - [Testing](#testing)
-    - [Pipeline](#pipeline)
+    - [BAKCEND](#backend)
+    - [TESTING](#testing)
+    - [PIPELINE](#pipeline)
             - [Automated Docs](#automated-docs)
             - [Recommended Future Work](#recommended-future-work-1)
-
-<!-- /TOC -->
 
 
 ## Overview
