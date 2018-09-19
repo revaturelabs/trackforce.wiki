@@ -53,6 +53,7 @@ There are three tasks that are recommended to work on.
 3. The UI changes have not made it to the pages involved in the interview workflow. The tracking of interviews is the feature that needs the most work.
 
 ## Backend
+A detailed document containing unresolved backend issues can be found [here.](https://drive.google.com/file/d/1Aft8w9ZlktWV0UkYU_mWQKHRRlZXjVDA/view?usp=sharing)
 
 ## Testing
 
