@@ -62,7 +62,7 @@ The previous iteration began to implement JWT and we continued where they left o
 Hibernate L2 caching has been implemented using ehcache. When creating new get/load statements in Hibernate, existing code should be referenced to ensure that results will be cached if appropriate.
 
 #### Jmeter
-Our iteration focused heavily on performance, and Jmeter was used to benchmark server-side performance improvements. Future iterations can [follow this guide](https://docs.google.com/document/d/1NV5CAAtLnmCC0FojQAIMUxWHOyNPhkSPMLpdqxq3vQ8/edit?usp=sharing) to include Jmeter in their testing.
+Our iteration focused heavily on performance, and Jmeter was used to benchmark server-side performance improvements. Future iterations can [follow this guide](https://docs.google.com/document/d/1NV5CAAtLnmCC0FojQAIMUxWHOyNPhkSPMLpdqxq3vQ8/edit?usp=sharing) to include Jmeter in their testing. Our Jmeter tests also checked for proper HTTP response codes as well as other things, so these tests can be used for more than just performance testing.
 
 ## Testing
 
