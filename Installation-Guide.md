@@ -10,7 +10,7 @@ Requirements:
 ### 0. Setup Development Environment
 The following environment variables must be present on your system. For more information on how to set environment variables, visit the following guides.***
 
-***** if using Spring Tools Suite you need only to set these environment variables as part of your run configurations for tomcat. Right click project name -> Run As... -> Run Configurations... -> (Apache Tomcat should be pre-selected) Click on Environment tab -> Enter environment key value pairs**
+*****if using Spring Tools Suite you need only to set these environment variables as part of your run configurations for tomcat. Right click project name -> Run As... -> Run Configurations... -> (Apache Tomcat should be pre-selected) Click on Environment tab -> Enter environment key value pairs**
 * TRACKFORCE_DB_URL
 * TRACKFORCE_DB_USERNAME
 * HBM_PW_ENV
