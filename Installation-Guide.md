@@ -54,6 +54,7 @@ To solve this, have a pipeline person follow these instructions:
 
 ### 3. Webdriver Updates
 Download latest version for Firefox or Chrome [here](https://docs.seleniumhq.org/download/)
+
 Install driver to Trackforce/src/main/resources
 
 ### 4. Install Angular
