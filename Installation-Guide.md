@@ -22,6 +22,8 @@ The following environment variables must be present on your system. For more inf
 * TRACKFORCE_DB_URL
 * TRACKFORCE_DB_USERNAME
 * HBM_PW_ENV
+* TrackForce_URL
+  * use "http://localhost:8080/" for dev, else use the production domain
 * NGTrackForce_URL
   * use "http://localhost:4200/", if testing the production build, use the production domain
 
@@ -31,6 +33,7 @@ The following environment variables must be present on your system. For more inf
 echo 'export TRACKFORCE_DB_URL="<ENVIRONMENT-VARIABLE-VALUE>"' >> ~/.profile
 echo 'export TRACKFORCE_DB_USERNAME="<ENVIRONMENT-VARIABLE-VALUE>"' >> ~/.profile
 echo 'export HBM_PW_ENV="<ENVIRONMENT-VARIABLE-VALUE>"' >> ~/.profile
+echo 'export TrackForce_URL="<ENVIRONMENT-VARIABLE-VALUE>"' >> ~/.profile
 echo 'export NGTrackForce_URL="<ENVIRONMENT-VARIABLE-VALUE>"' >> ~/.profile
 . ~/.profile
 ```
