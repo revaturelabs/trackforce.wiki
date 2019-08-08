@@ -3,7 +3,7 @@
 
 1. `npm install -y`
 
-2. Set system variables with AMI credentials (may need to restart computer after setting)
+2. Set system variables with AMI credentials
         
          METRICSS3ACCKEY = [s3-access-key]
          METRICSS3SECKEY = [s3-secret-key]
