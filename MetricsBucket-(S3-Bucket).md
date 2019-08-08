@@ -17,4 +17,4 @@
 
 5. Install and configure the AWS CLI: [Follow Step 2](https://aws.amazon.com/getting-started/tutorials/backup-to-s3-cli/)
 
-6. `aws s3 cp [path/to/angular/dist/appname] s3://[bucketName]/ --recursive`
+6. `aws s3 cp [path/to/angular/dist/appname] s3://[bucketName]/[appname] --recursive`
